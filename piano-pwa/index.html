@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1220" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="stylesheet" href="/styles.css" />
+  <title>Piano Studio Manager</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="dot"></div>
+      <div>
+        <div class="title">Piano Studio Manager</div>
+        <div class="subtitle">Offline • local pe iPhone</div>
+      </div>
+    </div>
+    <div class="actions">
+      <button id="btnExport" class="btn ghost">Export</button>
+      <label class="btn ghost file">
+        Import
+        <input id="fileImport" type="file" accept="application/json" />
+      </label>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-view="students">Elevi</button>
+    <button class="tab" data-view="subscriptions">Abonamente</button>
+    <button class="tab" data-view="lessons">Lecții</button>
+    <button class="tab" data-view="payments">Încasări</button>
+    <button class="tab" data-view="settings">Setări</button>
+  </nav>
+
+  <main class="container">
+    <!-- STUDENTS -->
+    <section id="view-students" class="view">
+      <div class="row">
+        <h2>Elevi</h2>
+        <button id="btnNewStudent" class="btn primary">+ Elev</button>
+      </div>
+
+      <div class="card">
+        <input id="studentSearch" class="input" placeholder="Caută elev..." />
+      </div>
+
+      <div id="studentsList" class="list"></div>
+    </section>
+
+    <!-- SUBSCRIPTIONS -->
+    <section id="view-subscriptions" class="view hidden">
+      <div class="row">
+        <h2>Abonamente</h2>
+        <button id="btnNewSubscription" class="btn primary">+ Abonament</button>
+      </div>
+
+      <div class="card grid2">
+        <div>
+          <label class="label">Elev</label>
+          <select id="subsStudentFilter" class="input"></select>
+        </div>
+        <div>
+          <label class="label">Lună (YYYY-MM)</label>
+          <input id="subsMonthFilter" class="input" placeholder="ex: 2026-02" />
+        </div>
+      </div>
+
+      <div id="subsList" class="list"></div>
+    </section>
+
+    <!-- LESSONS -->
+    <section id="view-lessons" class="view hidden">
+      <div class="row">
+        <h2>Lecții</h2>
+        <button id="btnNewLesson" class="btn primary">+ Lecție</button>
+      </div>
+
+      <div class="card grid3">
+        <div>
+          <label class="label">Elev</label>
+          <select id="lessonStudentFilter" class="input"></select>
+        </div>
+        <div>
+          <label class="label">Din</label>
+          <input id="lessonFrom" type="date" class="input" />
+        </div>
+        <div>
+          <label class="label">Până</label>
+          <input id="lessonTo" type="date" class="input" />
+        </div>
+      </div>
+
+      <div id="lessonsList" class="list"></div>
+    </section>
+
+    <!-- PAYMENTS -->
+    <section id="view-payments" class="view hidden">
+      <div class="row">
+        <h2>Încasări</h2>
+        <button id="btnNewPayment" class="btn primary">+ Încasare</button>
+      </div>
+
+      <div class="card grid2">
+        <div>
+          <label class="label">Elev</label>
+          <select id="payStudentFilter" class="input"></select>
+        </div>
+        <div>
+          <label class="label">Lună (YYYY-MM)</label>
+          <input id="payMonthFilter" class="input" placeholder="ex: 2026-02" />
+        </div>
+      </div>
+
+      <div id="paymentsList" class="list"></div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section id="view-settings" class="view hidden">
+      <h2>Setări</h2>
+      <div class="card">
+        <div class="muted">
+          ✔️ Datele sunt salvate local (IndexedDB). Aplicația rulează offline după instalare.<br/>
+          ❗ Recomandat: Export regulat (backup) — iOS poate șterge uneori storage dacă rămâne fără spațiu.
+        </div>
+        <hr/>
+        <div class="row">
+          <button id="btnSeedDemo" class="btn">Adaugă date demo</button>
+          <button id="btnWipeAll" class="btn danger">Șterge tot</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL -->
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modalCard">
+      <div class="modalHead">
+        <div id="modalTitle" class="modalTitle">Modal</div>
+        <button id="modalClose" class="iconBtn" aria-label="Închide">✕</button>
+      </div>
+      <div id="modalBody" class="modalBody"></div>
+      <div class="modalFoot">
+        <button id="modalCancel" class="btn ghost">Renunță</button>
+        <button id="modalSave" class="btn primary">Salvează</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
